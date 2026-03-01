@@ -1,0 +1,73 @@
+@import '../styles/variables';
+@import '../styles/mixins';
+
+.hero {
+    background: linear-gradient(#00000080, rgba(0, 0, 0, 0.5)),
+        url('src/assets/images/hero-bg.png') no-repeat center center;
+    background-size: cover;
+    height: 560px;
+    display: flex;
+    align-items: center;
+    color: $color-white;
+    max-width: 100%;
+    overflow: hidden;
+
+    justify-content: flex-start;
+    padding-left: 0;
+
+    @media (max-width: $breakpoint-mobile) {
+        height: 350px;
+    }
+
+    &__content {
+        max-width: 800px;
+        margin-left: max(20px, calc((100vw - #{$container-width}) / 2 + 20px));
+
+        @media (max-width: $container-width) {
+            margin-left: 20px;
+        }
+
+        @media (max-width: $breakpoint-mobile) {
+            text-align: left;
+            padding: 0 10px;
+        }
+    }
+
+    &__title {
+        font-size: 48px;
+        font-weight: 700;
+        margin-bottom: 5px;
+
+        @media (max-width: $breakpoint-mobile) {
+            font-size: 32px;
+        }
+    }
+
+    &__subtitle {
+        font-size: 36px;
+        font-weight: 500;
+        margin-bottom: 30px;
+
+        @media (max-width: $breakpoint-mobile) {
+            font-size: 24px;
+        }
+    }
+
+    &__subtitle__dif {
+        font-weight: 800;
+        color: $color-yellow;
+    }
+
+    &__button {
+        background-color: $color-yellow;
+        color: $color-black;
+        padding: 15px 40px;
+        font-size: 18px;
+        font-weight: 700;
+        border-radius: 5px;
+
+        &:hover {
+            background-color: darken($color-yellow, 10%);
+        }
+    }
+}
